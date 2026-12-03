@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ============================================================
-#  Install Audio Driver — hype5x3
+#  Install Audio Driver - hype5x3
 #  Installs VoodooHDA.kext to /Library/Extensions
 #  and rebuilds the kext cache so audio works immediately.
 # ============================================================
@@ -23,7 +23,7 @@ NC='\033[0m'
 clear
 echo ""
 echo -e "${CYAN}${BOLD}╔══════════════════════════════════════════════════╗${NC}"
-echo -e "${CYAN}${BOLD}║      Audio Driver Installer — hype5x3           ║${NC}"
+echo -e "${CYAN}${BOLD}║      Audio Driver Installer - hype5x3           ║${NC}"
 echo -e "${CYAN}${BOLD}╚══════════════════════════════════════════════════╝${NC}"
 echo ""
 echo -e "  Installs: ${BOLD}VoodooHDA.kext${NC} → /Library/Extensions"

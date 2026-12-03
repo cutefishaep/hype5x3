@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.0.0)"
+        description: "Release tag (e.g. v2.0.0)"
         required: true
 
 jobs:
@@ -31,29 +31,26 @@ jobs:
 
       - name: Pack EFI folder
         run: |
-          zip -r "EFI-${{ steps.version.outputs.tag }}.zip" EFI/
+          zip -r "EFI-${{ steps.version.outputs.tag }}.zip" EFI/ -x "*/.DS_Store" "*/._*"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
-          name: "Axioo HYPE 5 X3 — EFI ${{ steps.version.outputs.tag }}"
+          name: "Axioo HYPE 5 X3 - EFI ${{ steps.version.outputs.tag }}"
           body: |
-            ## OpenCore EFI — Axioo HYPE 5 AMD X3
+            ## OpenCore EFI - Axioo HYPE 5 AMD X3
 
             ### Install
             1. Download `EFI-${{ steps.version.outputs.tag }}.zip`
             2. Extract dan copy folder `EFI/` ke partisi EFI drive kamu
-            3. Generate SMBIOS serial baru sebelum digunakan
+            3. Generate SMBIOS baru (`MacBookPro16,2`) dengan GenSMBIOS sebelum boot
 
             ### Post-install
-            Buka folder `tools/` dan jalankan:
-            - `Install Wifi Driver.tool` — WiFi + Starskiff
-            - `Install Audio Driver.tool` — VoodooHDA
+            - Opsional (audio internal): jalankan `tools/Install Audio Driver.tool` (`VoodooHDA.kext`)
+            - Wi-Fi (`AirPortRTW.kext`), Bluetooth (`RealtekBluetoothFirmware` + `BlueToolFixup` + `UTBMap.kext`), dan S3 Sleep (`SSDT-GPRW.aml` + `AMDSleepFix.kext` + `VoodooPS2Controller.kext`) sudah langsung aktif dari EFI
 
-            > ⚠️ Jangan lupa disable sleep: `sudo pmset -a sleep 0 disksleep 0 hibernatemode 0`
-
-            Lihat [README](https://github.com/${{ github.repository }}/blob/main/README.md) untuk panduan lengkap.
+            Lihat [README](https://github.com/${{ github.repository }}/blob/main/README.md) untuk detail lengkap.
           files: "EFI-${{ steps.version.outputs.tag }}.zip"
           draft: false
           prerelease: false
