@@ -2123,7 +2123,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>keepsyms=1 npci=0x2000 -NRedDisplayFix -NRedVideoFix vm_compressor=2 -amfipassbeta -lilubetaall darkwake=0 revpatch=sbvmm ps2rst=1</string>
+				<string>keepsyms=1 npci=0x2000 -NRedDisplayFix -NRedVideoFix vm_compressor=2 -amfipassbeta -lilubetaall darkwake=0 revpatch=cpuname,sbvmm ps2rst=1</string>
 				<key>csr-active-config</key>
 				<data>
 				AwoAAA==
