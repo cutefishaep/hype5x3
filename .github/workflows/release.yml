@@ -46,9 +46,12 @@ jobs:
             2. Extract dan copy folder `EFI/` ke partisi EFI drive kamu
             3. Generate SMBIOS baru (`MacBookPro16,2`) dengan GenSMBIOS sebelum boot
 
-            ### Post-install
-            - Opsional (audio internal): jalankan `tools/Install Audio Driver.tool` (`VoodooHDA.kext`)
-            - Wi-Fi (`AirPortRTW.kext`), Bluetooth (`RealtekBluetoothFirmware` + `BlueToolFixup` + `UTBMap.kext`), dan S3 Sleep (`SSDT-GPRW.aml` + `AMDSleepFix.kext` + `VoodooPS2Controller.kext`) sudah langsung aktif dari EFI
+            ### Post-install (Audio Internal - VoodooHDA)
+            1. Download `Source code (zip)` di halaman release ini (atau klik **Code > Download ZIP** di halaman utama repo)
+            2. Extract file ZIP tersebut, lalu buka folder `tools/`
+            3. Klik kanan `Install Audio Driver.tool` > **Open** (atau jalankan lewat Terminal: `bash "tools/Install Audio Driver.tool"`)
+            4. Masukkan password macOS saat diminta, lalu tunggu hingga proses selesai
+            5. **Restart** macOS agar audio internal (`VoodooHDA.kext`) aktif
 
             Lihat [README](https://github.com/${{ github.repository }}/blob/main/README.md) untuk detail lengkap.
           files: "EFI-${{ steps.version.outputs.tag }}.zip"
