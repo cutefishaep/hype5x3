@@ -1,6 +1,6 @@
 # Axioo HYPE 5 AMD X3 - OpenCore EFI
 
-OpenCore `1.0.8` EFI configuration for **Axioo HYPE 5 AMD X3** (AMD Ryzen 5 3500U / Radeon Vega 8), currently tested on **macOS Tahoe 26.7.1 (`25G241`)**.
+OpenCore `1.0.8` EFI configuration for **Axioo HYPE 5 AMD X3** (AMD Ryzen 5 3500U / Radeon Vega 8), configured for **macOS Monterey 12 through Tahoe 26** and currently verified on **macOS Tahoe 26.7.1 (`25G241`)**.
 
 [English](#english) • [Bahasa Indonesia](#bahasa-indonesia)
 
@@ -21,6 +21,7 @@ OpenCore `1.0.8` EFI configuration for **Axioo HYPE 5 AMD X3** (AMD Ryzen 5 3500
 | **Audio** | AMD HDA (`1022:15e3`) |
 | **Bootloader** | OpenCore `1.0.8` (`REL-108`) |
 | **SMBIOS** | `MacBookPro16,2` |
+| **macOS Compatibility** | Configured for Monterey `12` to Tahoe `26` (verified on Tahoe `26.7.1` `25G241`; full Wi-Fi + [Axioo Panel](https://github.com/cutefishaep/AxiooPanel) from Ventura `13+`) |
 
 ---
 
@@ -32,7 +33,7 @@ OpenCore `1.0.8` EFI configuration for **Axioo HYPE 5 AMD X3** (AMD Ryzen 5 3500
 | :--- | :--- |
 | **Graphics Acceleration** | `NootedRed.kext` (`0.9.0`) with `-NRedDisplayFix -NRedVideoFix` |
 | **Display Brightness** | `SSDT-PNLF.aml`, `SSDT-ALS0.aml`, `BrightnessKeys.kext` |
-| **Wi-Fi (Native)** | `AirPortRTW.kext` (`1.3.0`) + `IOSkywalkFamily` + `IO80211FamilyLegacy` + `AMFIPass` (managed directly in macOS Wi-Fi settings, no Starskiff needed) |
+| **Wi-Fi (Native)** | `AirPortRTW.kext` (`1.3.0`, `MinKernel 21.0.0`) + OCLP legacy stack (`IOSkywalkFamily`, `IO80211FamilyLegacy`, `AMFIPass`, auto-enabled on `MinKernel 23.0.0` Sonoma 14+); managed directly in macOS Wi-Fi settings |
 | **Bluetooth (Internal)** | `RealtekBluetoothFirmware.kext` (`1.0.2`) + custom-patched [`BlueToolFixup.kext`](https://github.com/cutefishaep/BrcmPatchRAM) (`2.7.3`) + NVRAM Bluetooth properties, mapped as Internal (`255`) in `UTBMap.kext` |
 | **S3 Sleep & Wake** | `SSDT-GPRW.aml` (`GPRW` → `XPRW`) + `AMDSleepFix.kext` (`2.1.1`) to prevent AMD Picasso `XHC1` / GPE 25 instant wake; wakes cleanly via power button or lid open |
 | **Internal Keyboard** | Custom-patched [`VoodooPS2Controller.kext`](https://github.com/cutefishaep/VoodooPS2) (`2.3.8`) + `VoodooPS2Keyboard.kext` (remains functional after S3 sleep/wake) |
@@ -125,7 +126,7 @@ Source files are provided under [`source/`](./source/) for transparency and rebu
 | **Audio** | AMD HDA (`1022:15e3`) |
 | **Bootloader** | OpenCore `1.0.8` (`REL-108`) |
 | **SMBIOS** | `MacBookPro16,2` |
-| **macOS Diuji** | macOS Tahoe `26.7.1` (`25G241`) |
+| **macOS Diuji / Didukung** | Dikonfigurasi untuk Monterey `12` s/d Tahoe `26`, diverifikasi di macOS Tahoe `26.7.1` (`25G241`); dukungan penuh + [Axioo Panel](https://github.com/cutefishaep/AxiooPanel) mulai Ventura `13+` |
 
 ---
 
@@ -137,7 +138,7 @@ Source files are provided under [`source/`](./source/) for transparency and rebu
 | :--- | :--- |
 | **Akselerasi Grafis** | `NootedRed.kext` (`0.9.0`) dengan boot-arg `-NRedDisplayFix -NRedVideoFix` |
 | **Kecerahan Layar** | `SSDT-PNLF.aml`, `SSDT-ALS0.aml`, `BrightnessKeys.kext` |
-| **Wi-Fi (Native)** | `AirPortRTW.kext` (`1.3.0`) + `IOSkywalkFamily` + `IO80211FamilyLegacy` + `AMFIPass` (langsung lewat pengaturan Wi-Fi macOS, tidak perlu Starskiff) |
+| **Wi-Fi (Native)** | `AirPortRTW.kext` (`1.3.0`, `MinKernel 21.0.0`) + stack legacy OCLP (`IOSkywalkFamily`, `IO80211FamilyLegacy`, `AMFIPass`, aktif otomatis mulai `MinKernel 23.0.0` Sonoma 14+); langsung lewat pengaturan Wi-Fi macOS |
 | **Bluetooth (Internal)** | `RealtekBluetoothFirmware.kext` (`1.0.2`) + build khusus [`BlueToolFixup.kext`](https://github.com/cutefishaep/BrcmPatchRAM) (`2.7.3`) + properti NVRAM Bluetooth, sudah dipetakan sebagai Internal (`255`) di `UTBMap.kext` |
 | **Sleep S3 & Wake** | `SSDT-GPRW.aml` (`GPRW` → `XPRW`) + `AMDSleepFix.kext` (`2.1.1`) untuk mengatasi instant wake AMD Picasso `XHC1` / GPE 25; bangun normal lewat tombol power atau buka lid |
 | **Keyboard Internal** | Build khusus [`VoodooPS2Controller.kext`](https://github.com/cutefishaep/VoodooPS2) (`2.3.8`) + `VoodooPS2Keyboard.kext` (tetap berfungsi setelah bangun dari S3 sleep) |

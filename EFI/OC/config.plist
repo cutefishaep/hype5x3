@@ -314,9 +314,9 @@
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/AMFIPass</string>
 				<key>MaxKernel</key>
-				<string>25.99.99</string>
+				<string></string>
 				<key>MinKernel</key>
-				<string>25.0.0</string>
+				<string>23.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -332,9 +332,9 @@
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/IOSkywalkFamily</string>
 				<key>MaxKernel</key>
-				<string>25.99.99</string>
+				<string></string>
 				<key>MinKernel</key>
-				<string>25.0.0</string>
+				<string>23.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -350,9 +350,9 @@
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/IO80211FamilyLegacy</string>
 				<key>MaxKernel</key>
-				<string>25.99.99</string>
+				<string></string>
 				<key>MinKernel</key>
-				<string>25.0.0</string>
+				<string>23.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -368,9 +368,9 @@
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/AirPortRTW</string>
 				<key>MaxKernel</key>
-				<string>25.99.99</string>
+				<string></string>
 				<key>MinKernel</key>
-				<string>25.0.0</string>
+				<string>21.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -874,7 +874,7 @@
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
-				<string></string>
+				<string>21.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -909,9 +909,9 @@
 				<key>Identifier</key>
 				<string>com.apple.iokit.IOSkywalkFamily</string>
 				<key>MaxKernel</key>
-				<string>25.99.99</string>
+				<string></string>
 				<key>MinKernel</key>
-				<string>25.0.0</string>
+				<string>23.0.0</string>
 				<key>Strategy</key>
 				<string>Exclude</string>
 			</dict>
